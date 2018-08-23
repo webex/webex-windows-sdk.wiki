@@ -12,8 +12,8 @@ In a meeting with more than two participants, if you want to see more active par
 * ActiveSpeaker: The most active speaker representing the remote video.
 
 # Limitations
-You can only subscribe **4** auxiliary video streams.
-You cannot specify a video showing a participant, and which is only determined by the activity of participants.
+* You can only subscribe **4** auxiliary video streams.
+* You cannot specify a video showing a participant, and which is only determined by the activity of participants.
 
 # How to Use Multistreaming
 ## subscribe and unsubscribe remote auxiliary videos
@@ -23,6 +23,31 @@ There are two ways to subscribe and unsubscribe:
 When received RemoteAuxVideosCountChangedEvent, subscribe or unsubscribe the remote auxiliary videos.
 RemoteAuxVideosCountChangedEvent will tell you the count of the available remote auxiliary videos count now.
 For example: when the third participant joins in the conversation, the count is 1; when one more participant joins in, the count changes to 2; and vice versa, if a participant left, the count will decrease and until to 0 when this meeting left only two participants. So, when count increase, subscribe auxiliary videos by increased number; when count decrease, unsubscribe auxiliary videos by decreased number.
+```c#
+if (mediaChgEvent is RemoteAuxVideosCountChangedEvent remoteVideosCountChanged)
+{
+    Output($"RemoteAuxVideosCountChangedEvent: remote videos count changes to: {remoteVideosCountChanged.Count}");
+    int idx = 0;
+    // RemoteAuxVideoViews is the list of views.
+    // If the new count increase, subscribe an auxiliary video with a view handle and get the RemoteAuxVideoView object.
+    // If the new count decrease, unsubscribe with the RemoteAuxVideoView object.
+    foreach (var item in RemoteAuxVideoViews)
+    {
+        if (item.AuxVideo == null && idx < remoteVideosCountChanged.Count)
+        {
+            item.AuxVideo = currentCall.SubscribeRemoteAuxVideo(item.Handle);
+            Output($"Subscribe Auxiliary Remote Video [{RemoteAuxVideoViews.IndexOf(item)}]");
+        }
+        else if (item.AuxVideo != null && idx >= remoteVideosCountChanged.Count)
+        {
+            currentCall.UnsubscribeRemoteAuxVideo(item.AuxVideo);
+            item.AuxVideo = null;
+            Output($"Unsubscribe Auxiliary Remote Video [{RemoteAuxVideoViews.IndexOf(item)}]");
+        }
+        idx++;
+    }
+}
+```
 * The second way:
 Subscribe all remote auxiliary videos when a call is connected and don't unsubscribe. SDK will help you to subscribe at the proper time and unsubscribe them when the call is disconnected.
 In this way, when one participant left, because you didn't unsubscribe, the view will be black and you need to try to hide this view.
@@ -36,9 +61,7 @@ When a remote auxiliary video sending state changed, this event is triggered. Fo
 When the person showing by a remote auxiliary video is changed, this event tells you the person this video is showing now.
 * ActiveSpeakerChangedEvent
 When the most active speaker changed, in other words, the talking people changed, this event tells you who is talking now.
-# when to show and hide the view.
 
 # APIs For Multistreaming
-
 
 # References

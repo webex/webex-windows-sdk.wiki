@@ -52,8 +52,12 @@ if (mediaChgEvent is RemoteAuxVideosCountChangedEvent remoteVideosCountChanged)
 Subscribe all remote auxiliary videos when a call is connected and don't unsubscribe. SDK will help you to subscribe at the proper time and unsubscribe them when the call is disconnected.
 In this way, when one participant left, because you didn't unsubscribe, the view will be black and you need to try to hide this view.
 ## properties for multistreaming
-* public List<RemoteAuxVideo> RemoteAuxVideos { get }
-* public CallMembership ActiveSpeaker { get }
+* public int RemoteAvailableAuxVideoCount { get }  
+Gets the count of available remote auxiliary videos now.
+* public List<RemoteAuxVideo> RemoteAuxVideos { get }  
+Gets the list of RemoteAuxVideo which has been subscribed.
+* public CallMembership ActiveSpeaker { get }  
+Gets the active speaker in this call. It would be changed dynamically in the meeting.
 ## events for multistreaming
 * RemoteAuxVideoSizeChangedEvent  
 When a remote auxiliary video size changed, this event tells you to get the new video dimension size of this auxiliary video by the property "RemoteAuxVideoSize" of the RemoteAuxVideo object. You can resize the view to display. 

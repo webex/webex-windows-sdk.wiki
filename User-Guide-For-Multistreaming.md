@@ -1,7 +1,7 @@
 # What is multistreaming?
 With multistreaming, you'll see the video of the most active participants in your meetings. You can subscribe a certain number of auxiliary videos to display active participants.
 The most active speaker who is talking now will display on the main remote video view, and the other active speakers will display on the remote auxiliary video views.
-
+![Multistreaming View Example](https://github.com/webex/webex-windows-sdk-example/blob/master/docs/multistream_snapshot.PNG)
 # Typical Scenario
 In a meeting with more than two participants, if you want to see more active participants, you can use multistreaming.
 

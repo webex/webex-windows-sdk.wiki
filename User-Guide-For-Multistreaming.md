@@ -69,3 +69,6 @@ When the person showing by a remote auxiliary video is changed, this event tells
 When the most active speaker changed, in other words, the talking people changed, this event tells you who is talking now.
 
 # References
+[API Reference](https://webex.github.io/webex-windows-sdk/)  
+[SDK Source Code](https://github.com/webex/webex-windows-sdk)  
+[SDK Example](https://github.com/webex/webex-windows-sdk-example)  

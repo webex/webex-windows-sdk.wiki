@@ -18,8 +18,6 @@ In a meeting with more than two participants, if you want to see more active par
 # How to Use Multistreaming
 ## subscribe and unsubscribe remote auxiliary videos
 First of all, you should subscribe auxiliary videos. If you subscribe a remote auxiliary video, the extra video stream will be delivered to you.
-There are two ways to subscribe and unsubscribe:
-* The first way(recommend):  
 When received RemoteAuxVideosCountChangedEvent, subscribe or unsubscribe the remote auxiliary videos.
 RemoteAuxVideosCountChangedEvent will tell you the count of the available remote auxiliary videos count now.
 For example: when the third participant joins in the conversation, the count is 1; when one more participant joins in, the count changes to 2; and vice versa, if a participant left, the count will decrease and until to 0 when this meeting left only two participants. So, when count increase, subscribe auxiliary videos by increased number; when count decrease, unsubscribe auxiliary videos by decreased number.
@@ -48,9 +46,7 @@ if (mediaChgEvent is RemoteAuxVideosCountChangedEvent remoteVideosCountChanged)
     }
 }
 ```
-* The second way:  
-Subscribe all remote auxiliary videos when a call is connected and don't unsubscribe. SDK will help you to subscribe at the proper time and unsubscribe them when the call is disconnected.
-In this way, when one participant left, because you didn't unsubscribe, the view will be black and you need to try to hide this view.
+
 ## properties for multistreaming
 * public int RemoteAvailableAuxVideoCount { get }  
 Gets the count of available remote auxiliary videos now.

@@ -1,11 +1,11 @@
 # Getting Started Guide
 The Cisco Webex Windows SDK makes it easy to integrate secure and convenient Cisco Webex calling and messaging features in your Windows applications.
 # Overview
-* Import Windows SDK
-* Integration And Credentials
-* Audio/Video Calling
-* Sharing Content
-* Messaging
+* [Import Windows SDK](#step-1-import-windows-sdk)
+* [Integration And Credentials](#step-2-integration-and-credentials)
+* [Audio/Video Calling](#step-3-audio/video-calling)
+* [Sharing Content](#step-4-sharing-content)
+* [Messaging](#step-5-messaging)
 # Requirements
 * This SDK is built with Visual Studio 2017
 * .NET Framework 4.5.2 or higher version

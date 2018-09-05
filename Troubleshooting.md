@@ -6,6 +6,8 @@ Review the following requirements to make sure you are using the correct version
 * This SDK is built with Visual Studio 2017
 * .NET Framework 4.5.2 or higher version
 * Win8 or Win10
+* Webex Teams Account
+* Using of this SDK requires the "spark:all" scope
 ## Logging
 * Logging Files Path  
 The SDK's log is stored in the application-specific data directory (C:\Users\[User]\AppData\Roaming\[Application Name]\), such as: C:\Users\Jayden\AppData\Roaming\KitchenSink\  

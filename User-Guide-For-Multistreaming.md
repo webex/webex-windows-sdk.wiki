@@ -11,7 +11,7 @@ In a meeting with more than two participants, if you want to see more active par
 * You cannot specify a stream showing a participant, and which is only determined by the activity of the participants.
 
 # How to Use Multistreaming
-In order to implement multistreaming, client should inherit from the multistreaming interface and implement it. The following is the main steps you should follow.
+In order to implement multistreaming, the client should inherit from the multistreaming interface and implement it. The following is the main steps you should follow.
 
 ```c#
 public interface IMultiStreamObserver
@@ -49,7 +49,7 @@ public IntPtr OnAuxStreamUnAvailable()
 ```
 ### 3. display the view of the auxiliary stream
 When an auxiliary stream is opened successfully or unsuccessfully, AuxStreamOpenedEvent will be triggered. On this event, the client can display the view of the auxiliary stream if the result is successful.
-### 4. hide the view of the axuiliary stream
+### 4. hide the view of the auxiliary stream
 When an auxiliary stream is closed successfully or unsuccessfully, AuxStreamClosedEvent will be triggered. On this event, the client can hide the view of the auxiliary stream if the result is successful.
 ```c#
 public void OnAuxStreamEvent(AuxStreamEvent auxStreamEvent)
@@ -104,11 +104,11 @@ Close the indicated auxiliary stream.
 
 ## events for multistreaming
 * AuxStreamOpenedEvent  
-This might be triggered when an auxiliary stream is opened successfully or unsuccessfully. On this event, you can display the view.    
+This might be triggered when an auxiliary stream is opened successfully or unsuccessfully. In this event, you can display the view.    
 * AuxStreamClosedEvent  
-This might be triggered when an auxiliary stream is closed successfully or unsuccessfully. On this event, you can hide the view.  
+This might be triggered when an auxiliary stream is closed successfully or unsuccessfully. In this event, you can hide the view.  
 * AuxStreamSizeChangedEvent  
-When anauxiliary video stream size changed, this event tells you to get the new video dimension size of this auxiliary stream by the property "AuxStreamSize" of the AuxStream instance. You can resize the view to display.  
+When an auxiliary video stream size changed, this event tells you to get the new video dimension size of this auxiliary stream by the property "AuxStreamSize" of the AuxStream instance. You can resize the view to display.  
 * AuxStreamSendingVideoEvent  
 When an auxiliary stream video sending state changed, this event is triggered. For example, when the participant mute self-video or the network is poor, the sending state will be false; when a participant joins in the meeting with video or the network is stable, the sending state will be true.  
 * AuxStreamPersonChangedEvent  

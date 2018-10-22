@@ -13,9 +13,10 @@ Review the following requirements to make sure you are using the correct version
 The SDK's log is stored in the application-specific data directory (C:\Users\[User]\AppData\Roaming\[Application Name]\), such as: C:\Users\Jayden\AppData\Roaming\KitchenSink\  
 There are two files including "current_log.txt" and "last_run_current_log.txt". SDK will replace "last_run_current_log.txt" using "current_log.txt" every time of SDK restart.
 * Log Level  
+Log levels include: Trace, Detail, Debug, Info, Warn, Error, and the default log level is debug.   
 You can set the log level of the SDK.
 ```c#
-webex.ConsoleLogger = LogLevel.All.Trace
+webex.ConsoleLogger = LogLevel.Trace
 ```
 * Add a Custom Logger  
 You can add a custom logger.
@@ -41,8 +42,6 @@ The Windows SDK makes use of the following network ports. If you're encountering
 
 ## SDK Dependencies
 [.NET Framework 4.5.2](https://www.microsoft.com/net/download)  
-[Newtonsoft.Json](https://www.newtonsoft.com/json)  
-[RestSharp](http://restsharp.org/)
 
 ## App Crash
 If your application crashed, you can find event logs to help you analyze the issue.

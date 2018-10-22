@@ -1,7 +1,5 @@
 Messages are how we communicate in a space. In Webex Teams, each message is displayed on its own line along with a timestamp and sender information. Use this API to list, create, and delete messages.
 
-A message can contain plain text, rich text, and a file attachment.
-
 Just like in the Webex Teams app, you must be a member of the space in order to target it with this API.
 1. Create a new Cisco Webex space, add a user to space:
 

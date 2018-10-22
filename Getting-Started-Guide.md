@@ -3,9 +3,8 @@ The Cisco Webex Windows SDK makes it easy to integrate secure and convenient Cis
 # Overview
 * [Import Windows SDK](#step-1-import-windows-sdk)
 * [Integration And Credentials](#step-2-integration-and-credentials)
-* [Audio/Video Calling](#step-3-audio/video-calling)
-* [Sharing Content](#step-4-sharing-content)
-* [Messaging](#step-5-messaging)
+* [Calling Quickstart](#step-3-calling-quickstart)
+* [Messaging Quickstart](#step-4-messaging-quickstart)
 # Requirements
 * This SDK is built with Visual Studio 2017
 * .NET Framework 4.5.2 or higher version
@@ -65,9 +64,21 @@ To use the SDK, you will need Cisco Webex integration credentials. If you do not
     });
     
     ```
-## Step 3: Audio/Video Calling
+3. Now that you're authenticated, let us quickly check yourself identity.
+    ```c#
+    webex.People.GetMe(result =>
+    {
+        if (result.IsSuccess)
+        {
+            Person Self = r.Data;
+            System.Console.WriteLine($"login as: {Self.DisplayName}");
+        }
+    });
+    ```
+## Step 3: Calling Quickstart
+This is the most significant SDK feature which enables users to make and receive audio/video calls. Calling in the SDK is very easy to use.   
 
-1. Register the device to make or receive calls:  
+1. First, we need to register the device:  
  
     ``` c#
     webex?.Phone.Register(result =>
@@ -83,7 +94,7 @@ To use the SDK, you will need Cisco Webex integration credentials. If you do not
     });
     ```
     
-2. Make an outgoing call:  
+2. Once registration is complete, make a call:  
 
     ```c#
     // dial
@@ -115,9 +126,9 @@ To use the SDK, you will need Cisco Webex integration credentials. If you do not
     // when video window such as local/remote/sharing window is resized or hided, call corresponding updateView with the windows handle
     currentCall.UpdateLocalView(curCallView.LocalViewHandle);
     ```
+    The calls can be made to Webex Teams users/devices, Telepresence systems, SIP devices, and regular telephones. If the user calls a telephone system such as an IVR, the SDK also supports DTMF transport so users can navigate IVR menus. SDK users can also share content and view the content shared from any Telepresence system. It is a fully-integrated collaboration SDK.
 
-3. Answer incoming call:
-
+3. In order to receive a call, the event OnIncoming is used:   
     ```c#
     // register incoming call event
     webex?.Phone.OnIncoming += Phone_onIncoming;
@@ -141,64 +152,28 @@ To use the SDK, you will need Cisco Webex integration credentials. If you do not
     });
     
     ```
-## Step 4: Sharing Content
-1. Start a screen share
+
+## Step 4: Messaging Quickstart
+1. Post a message to a person
     ```c#
-    // Fetch all shareable desktop sources
-    this.currentCall.FetchShareSources(ShareSourceType.Desktop, result =>
-    {
-        if (result.IsSuccess)
-        {
-            List<ShareSource> ShareSourceList = result.Data;
-        }
-    });
-    
-    // Fetch all shareable application sources
-    this.currentCall.FetchShareSources(ShareSourceType.Application, result =>
-    {
-        if (result.IsSuccess)
-        {
-            List<ShareSource> ShareSourceList = result.Data;
-        }
-    });
-    
-    // Start share a selected share source.
-    this.currentCall.StartShare(sourceId, r =>
+    // Post a message to a person by email or person ID.
+    webex?.Messages.PostToPerson(toPerson, text, files, r =>
     {
         if (r.IsSuccess)
         {
-            System.Console.WriteLine("Start share success.");
+            Message message = r.Data;
+            System.Console.WriteLine($"{message.PersonEmail} {message.Created}");
+            System.Console.WriteLine($"{message.Text}");
         }
         else
         {
-            System.Console.WriteLine($"Start share failed! Error: {r.Error?.ErrorCode.ToString()} {r.Error?.Reason}");
+            System.Console.WriteLine($"send the message failed. {r.Error.ErrorCode} {r.Error.Reason}");
         }
     });
     ```
-
-2. Receive a screen share
-    ```c#
-    // set share view handle when invoke dial method.
-    webex?.Phone.Dial(calleeAddress, MediaOption.AudioVideoShare(curCallView.LocalViewHandle, curCallView.RemoteViewHandle, curCallView.RemoteShareViewHandle), result =>
-    {});
     
-    // or set set share view handle when receive RemoteSendingShareEvent
-    currentCall.OnMediaChanged += CurrentCall_onMediaChanged;
-    private void CurrentCall_onMediaChanged(MediaChangedEvent mediaChgEvent)
-    {
-        if (mediaChgEvent is RemoteSendingShareEvent)
-        {
-            var remoteSendingShareEvent = mediaChgEvent as RemoteSendingShareEvent;
-            if (remoteSendingShareEvent.IsSending)
-            {
-                currentCall.SetRemoteShareView(curCallView.RemoteShareViewHandle);
-            }
-        }
-    }
-    ```
-## Step 5: Messaging
-1. Create a new Cisco Webex space, add a user to the space:
-
+2. Post a message to a space   
+    Firstly we should create a new Cisco Webex space, add a user to the space:
     ```c#
     // Create a Cisco Webex space:
     WebexSDK.Space space = null;
@@ -218,36 +193,11 @@ To use the SDK, you will need Cisco Webex integration credentials. If you do not
             System.Console.WriteLine("add user successfully");
         }
     });
-    
-    // send message to the space
-    webex?.Messages.PostToSpace(space?.Id, "hello", null, rsp =>
-    {
-        if(rsp.Success)
-        {
-            System.Console.WriteLine("post message successfully");
-        }
-    });
-    
     ```
-2. Post a message
+    Then we can post messages to this space.
     ```c#
-    // Post a message to a person by email or person ID.
-    webex?.Messages.PostToPerson(toPerson, text, files, r =>
-    {
-        if (r.IsSuccess)
-        {
-            Message message = r.Data;
-            System.Console.WriteLine($"{message.PersonEmail} {message.Created}");
-            System.Console.WriteLine($"{message.Text}");
-        }
-        else
-        {
-            System.Console.WriteLine($"send the message failed. {r.Error.ErrorCode} {r.Error.Reason}");
-        }
-    });
-    
     // Post a message to a space by spaceId.
-    webex?.Messages.PostToSpace(spaceId, text, mentions, files, r =>
+    webex?.Messages.PostToSpace(space?.Id, text, mentions, files, r =>
     {
         if (r.IsSuccess)
         {
@@ -260,49 +210,8 @@ To use the SDK, you will need Cisco Webex integration credentials. If you do not
             System.Console.WriteLine($"send the message failed. {r.Error.ErrorCode} {r.Error.Reason}");
         }
     });
-    ```
-    
-3. Mention 
-    ```c#
-    // Mention list
-    List<Mention> Mentions = new List<Mention>();
-    
-    // Mention All
-    Mentions.Add(new MentionAll());
-    webex?.Messages.PostToSpace(spaceId, text, Mentions, files, r =>
-    {
-        if (r.IsSuccess)
-        {
-            Message message = r.Data;
-            System.Console.WriteLine($"{message.PersonEmail} {message.Created}");
-            System.Console.WriteLine($"{message.Text}");
-        }
-        else
-        {
-            System.Console.WriteLine($"send the message failed. {r.Error.ErrorCode} {r.Error.Reason}");
-        }
-    });
-    
-    // Mention one person
-    Mentions.Add(new MentionPerson(personId));
-    webex?.Messages.PostToSpace(spaceId, text, Mentions, files, r =>
-    {
-        if (r.IsSuccess)
-        {
-            Message message = r.Data;
-            System.Console.WriteLine($"{message.PersonEmail} {message.Created}");
-            System.Console.WriteLine($"{message.Text}");
-        }
-        else
-        {
-            System.Console.WriteLine($"send the message failed. {r.Error.ErrorCode} {r.Error.Reason}");
-        }
-    });
-    
-    // Receive a Mention: See receive a message.
-    
-    ```
-4. Receive a message 
+    ``` 
+3. Receive a message 
     ```c#
     webex?.Messages.OnEvent += OnMessageEvent;
     private void OnMessageEvent(MessageEvent e)
@@ -314,47 +223,9 @@ To use the SDK, you will need Cisco Webex integration credentials. If you do not
             var msgInfo = messageArrived?.Message;
             if (msgInfo != null)
             {
-                // self is mentioned
-                if (msgInfo.IsSelfMentioned)
-                {
-                    System.Console.WriteLine($"{msgInfo.PersonEmail} mentioned you.");
-                }
-
                 // message text
                 System.Console.WriteLine($"{msgInfo.PersonEmail} {msgInfo.Created}");
                 System.Console.WriteLine($"{msgInfo.Text}");
-
-                // received attached files.
-                if (msgInfo.Files != null && msgInfo.Files.Count > 0)
-                {
-                    foreach (var file in msgInfo.Files)
-                    {
-                        // download thumbnail if exist.
-                        if (file.RemoteThumbnail != null)
-                        {
-                            webex?.Messages.DownloadThumbnail(file, to, r =>
-                            {
-                                if (r.IsSuccess)
-                                {
-                                    // callback download path.
-                                    ThumbnailPath = r.Data;
-                                }
-                            });
-                        }
-                        // download file
-                        webex?.Messages.DownloadFile(file, downloadPath, r =>
-                        {
-                            if (r.IsSuccess)
-                            {
-                                System.Console.WriteLine($"downloading {r.Data}%");
-                            }
-                            else
-                            {
-                                System.Console.WriteLine($"download failed {r.Data}");
-                            }
-                        });
-                    }
-                }
             }
         }
     }

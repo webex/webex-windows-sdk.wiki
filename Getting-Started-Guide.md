@@ -64,7 +64,7 @@ To use the SDK, you will need Cisco Webex integration credentials. If you do not
     });
     
     ```
-3. Now that you're authenticated, let us quickly check yourself identity.
+3. Let us quickly check yourself identity:
     ```c#
     webex.People.GetMe(result =>
     {
@@ -76,8 +76,7 @@ To use the SDK, you will need Cisco Webex integration credentials. If you do not
     });
     ```
 ## Step 3: Calling Quickstart
-This is the most significant SDK feature which enables users to make and receive audio/video calls. Calling in the SDK is very easy to use.   
-
+This is the most significant SDK feature which enables users to make and receive audio/video calls. Calling in the SDK is very easy to use.
 1. First, we need to register the device:  
  
     ``` c#
@@ -123,12 +122,12 @@ This is the most significant SDK feature which enables users to make and receive
         currentCall.onCallMembershipChanged += CurrentCall_onCallMembershipChanged;    
     }
     
-    // when video window such as local/remote/sharing window is resized or hided, call corresponding updateView with the windows handle
+    // when video window such as the local/remote/sharing window is resized or hidden, call corresponding updateView with the windows handle
     currentCall.UpdateLocalView(curCallView.LocalViewHandle);
     ```
-    The calls can be made to Webex Teams users/devices, Telepresence systems, SIP devices, and regular telephones. If the user calls a telephone system such as an IVR, the SDK also supports DTMF transport so users can navigate IVR menus. SDK users can also share content and view the content shared from any Telepresence system. It is a fully-integrated collaboration SDK.
+    The calls can be made to Webex Teams users/devices, Telepresence systems, SIP devices, and regular telephones. If the user calls a telephone system such as an IVR, the SDK also supports DTMF transport so users can navigate IVR menus. SDK users can also view the content shared from any Telepresence system. It is a fully-integrated collaboration SDK.
+3. In order to receive a call, event OnIncoming is used:
 
-3. In order to receive a call, the event OnIncoming is used:   
     ```c#
     // register incoming call event
     webex?.Phone.OnIncoming += Phone_onIncoming;
@@ -154,7 +153,7 @@ This is the most significant SDK feature which enables users to make and receive
     ```
 
 ## Step 4: Messaging Quickstart
-1. Post a message to a person
+1. Post a message to a person:   
     ```c#
     // Post a message to a person by email or person ID.
     webex?.Messages.PostToPerson(toPerson, text, files, r =>
@@ -171,9 +170,9 @@ This is the most significant SDK feature which enables users to make and receive
         }
     });
     ```
-    
-2. Post a message to a space   
-    Firstly we should create a new Cisco Webex space, add a user to the space:
+
+2. Post a message to space:   
+   Firstly, create a new Cisco Webex space, add a user to the space:
     ```c#
     // Create a Cisco Webex space:
     WebexSDK.Space space = null;
@@ -194,10 +193,10 @@ This is the most significant SDK feature which enables users to make and receive
         }
     });
     ```
-    Then we can post messages to this space.
-    ```c#
+    Post a message to this space:   
+    ```c#   
     // Post a message to a space by spaceId.
-    webex?.Messages.PostToSpace(space?.Id, text, mentions, files, r =>
+    webex?.Messages.PostToSpace(spaceId, text, mentions, files, r =>
     {
         if (r.IsSuccess)
         {
@@ -210,7 +209,7 @@ This is the most significant SDK feature which enables users to make and receive
             System.Console.WriteLine($"send the message failed. {r.Error.ErrorCode} {r.Error.Reason}");
         }
     });
-    ``` 
+    ```
 3. Receive a message 
     ```c#
     webex?.Messages.OnEvent += OnMessageEvent;
